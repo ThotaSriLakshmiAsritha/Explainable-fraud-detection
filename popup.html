@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email Reader</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 500px;
+      max-height: 600px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #020617 100%);
+      color: #e5e7eb;
+    }
+
+    .popup-container {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .popup-header {
+      background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+      padding: 16px;
+      border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-icon {
+      font-size: 20px;
+    }
+
+    .header-title {
+      font-size: 16px;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .refresh-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: all 0.2s;
+    }
+
+    .refresh-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: rotate(20deg);
+    }
+
+    .popup-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+      color: #9ca3af;
+    }
+
+    .empty-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+      opacity: 0.5;
+    }
+
+    .empty-text {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .empty-hint {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .email-container {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .email-section {
+      padding: 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .email-header {
+      margin-bottom: 16px;
+    }
+
+    .email-subject {
+      font-size: 15px;
+      font-weight: 600;
+      color: #e5e7eb;
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .email-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meta-label {
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .meta-value {
+      color: #d1d5db;
+      word-break: break-all;
+    }
+
+    .email-body {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #d1d5db;
+      max-height: 300px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .email-body:empty::before {
+      content: "No email content to display";
+      color: #6b7280;
+      font-style: italic;
+    }
+
+    .email-links {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 12px;
+    }
+
+    .email-links-title {
+      color: #93c5fd;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .email-links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .email-link-item {
+      background: rgba(59, 130, 246, 0.1);
+      padding: 6px 8px;
+      border-radius: 4px;
+      border-left: 2px solid rgba(59, 130, 246, 0.5);
+      word-break: break-all;
+    }
+
+    .link-text {
+      color: #93c5fd;
+      font-weight: 500;
+      margin-bottom: 2px;
+      font-size: 12px;
+    }
+
+    .link-url {
+      color: #9ca3af;
+      font-size: 11px;
+      font-family: monospace;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .email-link-item a {
+      color: #38bdf8;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .email-link-item a:hover {
+      color: #0ea5e9;
+      text-decoration: underline;
+    }
+
+    .email-timestamp {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #6b7280;
+      text-align: right;
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Scrollbar styling */
+    .popup-content::-webkit-scrollbar,
+    .email-body::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .popup-content::-webkit-scrollbar-track,
+    .email-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .popup-content::-webkit-scrollbar-thumb,
+    .email-body::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 3px;
+    }
+
+    .popup-content::-webkit-scrollbar-thumb:hover,
+    .email-body::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.6);
+    }
+
+    .status-indicator {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    .status-indicator.active {
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+    }
+
+    .status-indicator.inactive {
+      background: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="popup-container">
+    <div class="popup-header">
+      <span class="header-icon">📧</span>
+      <span class="header-title">Email Reader</span>
+      <button class="refresh-btn" id="refreshBtn" title="Refresh email data">🔄</button>
+    </div>
+
+    <div class="popup-content" id="popupContent">
+      <div class="empty-state">
+        <div class="empty-icon">📬</div>
+        <div class="empty-text">No email loaded yet</div>
+        <div class="empty-hint">Open an email in Gmail to view it here</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
