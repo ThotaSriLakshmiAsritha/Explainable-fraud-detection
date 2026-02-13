@@ -1,0 +1,19 @@
+{
+  "name": "Email Reader",
+  "version": "0.01",
+  "description": "Read and display Gmail emails in a popup",
+  "background":{
+    "service_worker": "background.js"
+  },
+  "permissions": ["scripting", "storage", "tabs"],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://web.whatsapp.com/*",
+    "https://web.telegram.org/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Email Reader"
+  },
+  "manifest_version": 3
+}
