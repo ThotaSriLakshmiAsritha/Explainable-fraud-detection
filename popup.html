@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Structured Page Analyzer</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <section class="panel">
+        <h1>URL Fraud Analyzer</h1>
+        <p id="statusText" class="status-text">Ready to analyze the active tab.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Result</h2>
+        <div id="resultCard" class="result-card">
+          <div class="result-score">
+            <span class="result-label">Risk Score</span>
+            <strong id="scoreValue">--</strong>
+          </div>
+          <p id="explanationValue" class="explanation">No analysis yet.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Structured Page Analyzer",
+  "version": "1.0.0",
+  "description": "Extracts structured webpage data and shows it in the popup.",
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "http://localhost:5000/*",
+    "http://127.0.0.1:5000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Structured Page Analyzer"
+  }
+}
